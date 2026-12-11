@@ -1,41 +1,5 @@
-"""
-===========================================================================
- BANKER'S ALGORITHM SIMULATOR  (Deadlock Avoidance)
- PT 101 - Platform Technologies | Final Project | Topic 5
-===========================================================================
- What this program does
-   1. Reads the system state: number of processes, number of resource
-      types, Total vector, Allocation matrix and
-      Max matrix.
-   2. Computes  Need      = Max - Allocation
-                Available = Total - (column sums of Allocation)
-   3. Runs the Banker's SAFETY ALGORITHM and prints every step:
-        Work = Available, Finish = False for all
-        find an unfinished process with Need <= Work (component-wise)
-        Work = Work + Allocation of that process, Finish = True
-        repeat until no process can be picked
-      -> prints the SAFE SEQUENCE, or UNSAFE STATE.
-   4. (Extension) Runs the RESOURCE-REQUEST ALGORITHM:
-        Request <= Need?  Request <= Available?
-        build the tentative state, run the safety algorithm on it
-        -> GRANT (keep new state) or WAIT (roll back).
-
- How to run:   python banker.py
- Requirements: Python 3.8 or newer, no extra libraries.
-
- Nothing is hard-coded as output. The preset data sets in PRESETS are
- only INPUTS; every result is computed by the functions below.
-===========================================================================
-"""
-
 import sys
 
-
-# ---------------------------------------------------------------------------
-# 1. PRESET INPUT DATA (for quick demos and testing only)
-# ---------------------------------------------------------------------------
-# Each preset gives Total, Allocation and Max. The program still computes
-# Need, Available, the trace and the safe sequence by itself.
 PRESETS = [
     {
         "name": "Textbook example (5 processes, 3 resources) - SAFE",
@@ -82,9 +46,9 @@ PRESETS = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# 2. VECTOR HELPERS  (a "vector" is just a Python list of integers)
-# ---------------------------------------------------------------------------
+
+
+
 def vec_add(a, b):
     """Element-by-element addition: [1,2] + [3,4] = [4,6]."""
     return [x + y for x, y in zip(a, b)]
@@ -110,9 +74,9 @@ def flags_str(finish, names):
     return " ".join(f"{p}={'T' if f else 'F'}" for p, f in zip(names, finish))
 
 
-# ---------------------------------------------------------------------------
-# 3. CORE COMPUTATIONS
-# ---------------------------------------------------------------------------
+
+
+
 def compute_need(max_matrix, allocation):
     """Need[i][j] = Max[i][j] - Allocation[i][j]."""
     return [vec_sub(max_matrix[i], allocation[i]) for i in range(len(allocation))]
@@ -264,9 +228,9 @@ def validate_state(total, allocation, max_matrix):
     return errors
 
 
-# ---------------------------------------------------------------------------
-# 4. SYSTEM STATE  (keeps the current data together)
-# ---------------------------------------------------------------------------
+
+
+
 def resource_names(m):
     """Resource type labels: A, B, C, ... (R1, R2 ... if more than 26)."""
     if m <= 26:
@@ -279,10 +243,10 @@ class SystemState:
         self.total = total
         self.allocation = allocation
         self.max = max_matrix
-        self.n = len(allocation)                       # number of processes
-        self.m = len(total)                            # number of resource types
-        self.proc = [f"P{i}" for i in range(self.n)]   # P0, P1, ...
-        self.res = resource_names(self.m)              # A, B, C, ...
+        self.n = len(allocation)                       
+        self.m = len(total)                            
+        self.proc = [f"P{i}" for i in range(self.n)]   
+        self.res = resource_names(self.m)              
 
     def need(self):
         return compute_need(self.max, self.allocation)
@@ -291,9 +255,9 @@ class SystemState:
         return compute_available(self.total, self.allocation)
 
 
-# ---------------------------------------------------------------------------
-# 5. OUTPUT / DISPLAY
-# ---------------------------------------------------------------------------
+
+
+
 LINE = "=" * 64
 DASH = "-" * 64
 
@@ -434,9 +398,6 @@ def show_request(state):
         print(" The system state was NOT changed.")
 
 
-# ---------------------------------------------------------------------------
-# 6. INPUT (with validation: the program never crashes on bad input)
-# ---------------------------------------------------------------------------
 def read_line(prompt):
     try:
         return input(prompt)
@@ -530,9 +491,9 @@ def load_preset():
     return state
 
 
-# ---------------------------------------------------------------------------
-# 7. MAIN MENU
-# ---------------------------------------------------------------------------
+
+
+
 def main():
     state = None
     while True:
