@@ -61,8 +61,6 @@ All results are computed by the program from the inputs. Nothing is hard-coded.
 
 ## Project requirements and how this project meets them
 
-The PT 101 Final Project Guidelines (AY 2026-2027) ask for the following for **Topic 5**.
-
 ### What the guidelines require for Topic 5
 
 | Guideline item | How this project meets it |
@@ -94,8 +92,6 @@ The PT 101 Final Project Guidelines (AY 2026-2027) ask for the following for **T
 
 ## Deliverables checklist
 
-The five deliverables listed in the project guidelines:
-
 | # | Deliverable (from the project guidelines) | Where to find it | Status |
 |---|---|---|---|
 | 1 | Complete, organized source code (GitHub repository) | [`BANKERS_ALGO-GROUP-8.py`](BANKERS_ALGO-GROUP-8.py), this repository | Done |
@@ -108,7 +104,6 @@ The five deliverables listed in the project guidelines:
 
 ## Group members
 
-The guidelines say the group leader assigns tasks, monitors progress, and makes sure every member takes part.
 
 | Name | Role | Main tasks |
 |---|---|---|
@@ -117,7 +112,6 @@ The guidelines say the group leader assigns tasks, monitors progress, and makes 
 | ABANTE, SER JAMES | Member | Prepares the presentation slides (group names, repository link); tests the slides on the projector and keeps a PDF backup; opens and closes the presentation. |
 | GUIZZAGAN, CHRISTIAN | Member | Runs the 8 test cases on his own laptop and takes screenshots as testing evidence; checks expected vs actual results in the test document; presents the formulas and testing results. |
 
-Keep this table the same as the instructor's spreadsheet.
 
 ---
 
@@ -625,8 +619,6 @@ return all(x <= y for x, y in zip(a, b))
 ---
 
 ## 8. Presentation and demo
-
-**What the guidelines say about the face-to-face demonstration**
 
 - Each group has **5 to 10 minutes** to explain the problem, inputs, algorithm, computation and outputs.
 - Give a **live run** using sample inputs or inputs chosen by the instructor.
