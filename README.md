@@ -634,9 +634,7 @@ Quick demo flow (5 to 10 minutes):
 4. Option 5 → P0 requests `0 2 0` → UNSAFE → WAIT.
 5. Option 1 → type the instructor's own inputs live.
 
-Before the demo: run `python BANKERS_ALGO-GROUP-8.py` once on the presenting laptop (try sample data set 1 and one request) and keep a backup copy of the code (USB drive or a second download of the repository).
-
-**How to trace a computation by hand** (what the instructor may ask you to do)
+**How to trace a computation by hand** 
 
 1. Compute Need for every process: Need = Max - Allocation.
 2. Compute Available: Available = Total - column sums of Allocation.
